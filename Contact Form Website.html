@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#f9fafc;color:#333}
+  header{background:#0b74de;color:#fff;padding:1rem;text-align:center}
+  h1{margin:0}
+  main{max-width:600px;margin:2rem auto;padding:1rem}
+  form{background:#fff;padding:1.5rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+  label{display:block;margin:.6rem 0 .2rem;font-weight:bold}
+  input,textarea{width:100%;padding:.6rem;border:1px solid #ccc;border-radius:6px;font-size:1rem}
+  textarea{min-height:120px;resize:vertical}
+  button{margin-top:1rem;background:#0b74de;color:#fff;border:0;padding:.7rem 1.2rem;border-radius:6px;font-size:1rem;cursor:pointer}
+  button:hover{background:#094fa0}
+  .error{color:#b91c1c;font-size:.9rem;margin-top:.4rem}
+  footer{background:#eee;text-align:center;padding:1rem;margin-top:2rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Contact Us</h1>
+  <p>We’d love to hear from you</p>
+</header>
+
+<main>
+  <form id="contactForm">
+    <label for="name">Name</label>
+    <input id="name" type="text" required placeholder="Your name">
+    <div id="nameError" class="error"></div>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" required placeholder="you@example.com">
+    <div id="emailError" class="error"></div>
+
+    <label for="message">Message</label>
+    <textarea id="message" required placeholder="Write your message..."></textarea>
+    <div id="msgError" class="error"></div>
+
+    <button type="submit">Send Message</button>
+  </form>
+</main>
+
+<footer>
+  <p>© 2026 My Contact Page</p>
+</footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+
+    document.getElementById('nameError').textContent = '';
+    document.getElementById('emailError').textContent = '';
+    document.getElementById('msgError').textContent = '';
+
+    if(name.value.trim()===''){document.getElementById('nameError').textContent='Name is required';valid=false;}
+    if(email.value.trim()===''){document.getElementById('emailError').textContent='Email is required';valid=false;}
+    else if(!/^[^@]+@[^@]+\.[^@]+$/.test(email.value)){document.getElementById('emailError').textContent='Invalid email';valid=false;}
+    if(message.value.trim()===''){document.getElementById('msgError').textContent='Message is required';valid=false;}
+
+    if(valid){
+      alert('Thank you, '+name.value+'! Your message has been sent.');
+      form.reset();
+    }
+  });
+</script>
+</body>
+</html>
